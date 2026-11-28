@@ -54,6 +54,39 @@ footer{margin-top:35px;padding-block:25px;background:var(--plat);border-top:1px 
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 footer p{margin:0;color:var(--muted);font-size:13px}
 footer a{font-size:13px;font-weight:750}
+
+/* Feedback section */
+.feedback-section{padding-block:clamp(48px,7vw,84px);background:linear-gradient(135deg,#C5BAC4 0%,#DEDCDC 58%,#E6E0F0 100%)}
+.feedback-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:start;gap:clamp(24px,6vw,74px)}
+.feedback-copy{position:sticky;top:30px;max-width:420px}
+.feedback-copy h2{max-width:390px;font-size:clamp(2rem,4.3vw,3.1rem);letter-spacing:-1.7px}
+.feedback-copy p{max-width:360px;color:var(--muted)}
+.feedback-note{margin-top:22px;padding-left:14px;border-left:2px solid var(--coffee);font-size:12px;line-height:1.7}
+.feedback-form{min-width:0;padding:clamp(20px,3.5vw,34px);border:1px solid #57707A38;border-radius:24px;background:rgba(255,255,255,.63);box-shadow:0 16px 38px rgba(35,42,50,.07)}
+.feedback-form fieldset{min-width:0;margin:0 0 22px;padding:0;border:0}
+.feedback-form legend,.feedback-label{display:block;margin-bottom:10px;color:var(--ink);font-size:13px;font-weight:850}
+.feedback-options{display:flex;flex-wrap:wrap;gap:8px}
+.feedback-option{position:relative;display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #57707A33;border-radius:999px;background:#fff9;color:#57707A;font-size:12px;font-weight:750;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.feedback-option:hover{transform:translateY(-1px);border-color:var(--coffee)}
+.feedback-option:has(input:checked){border-color:var(--coffee);background:var(--coffee);color:#fff}
+.feedback-option input{position:absolute;opacity:0;pointer-events:none}
+.feedback-stars{display:flex;gap:7px}
+.feedback-stars label{display:grid;place-items:center;width:40px;height:40px;border:1px solid #57707A33;border-radius:12px;background:#fff9;color:#57707A;font-size:15px;font-weight:850;cursor:pointer;transition:transform .18s,background .18s,color .18s}
+.feedback-stars label:has(input:checked){background:var(--coffee);border-color:var(--coffee);color:#fff}
+.feedback-stars input{position:absolute;opacity:0;pointer-events:none}
+.feedback-textarea{display:block;width:100%;min-height:142px;resize:vertical;padding:13px 14px;border:1px solid #57707A40;border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1.6}
+.feedback-textarea:focus{outline:3px solid #57707A22;border-color:var(--coffee)}
+.feedback-submit-row{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:16px}
+.feedback-submit-row .btn{min-height:44px;border-radius:12px}
+.feedback-status{min-height:22px;margin:10px 0 0;color:var(--coffee);font-size:12px;font-weight:750}
+.feedback-private-note{margin:12px 0 0;color:var(--muted);font-size:11px;line-height:1.55}
+@media(max-width:760px){
+ .feedback-layout{grid-template-columns:1fr;gap:22px}
+ .feedback-copy{position:static;max-width:100%}
+ .feedback-copy h2{max-width:540px}
+}
+@media(prefers-reduced-motion:reduce){.feedback-option,.feedback-stars label{transition:none}.feedback-option:hover{transform:none}}
+
 @media(max-width:620px){
  .container{width:92%}
  .nav{align-items:flex-start;flex-direction:column;gap:8px}
@@ -71,7 +104,7 @@ footer a{font-size:13px;font-weight:750}
  <div class="container nav">
   <a class="brand" href="#home" aria-label="Ads+ home">Ads<span>+</span></a>
   <nav aria-label="Main navigation">
-   <a href="#features">Features</a><a href="#tutorial">Tutorial</a><a href="#install">Install Extension</a><a href="https://adsplus-user-app-staging.onrender.com">User App ↗</a>
+   <a href="#features">Features</a><a href="#tutorial">Tutorial</a><a href="#install">Install Extension</a><a href="#feedback">Feedback</a><a href="https://adsplus-user-app-staging.onrender.com">User App ↗</a>
   </nav>
  </div>
 </header>
@@ -125,9 +158,81 @@ footer a{font-size:13px;font-weight:750}
    <div class="actions"><a class="btn secondary" href="https://github.com/shouryepratapsing/adsplus-extension-v5">Extension repository</a><a class="btn secondary" href="https://github.com/shouryepratapsing/adsplus-extension-v5/blob/main/options.html">Options page source</a></div>
   </div>
  </section>
+
+ <section class="feedback-section" id="feedback">
+  <div class="container feedback-layout">
+   <div class="feedback-copy">
+    <span class="eyebrow">Your voice matters</span>
+    <h2>Help us make Ads+ better.</h2>
+    <p>Tell us what feels good, what could work better, or what you would love to see next.</p>
+    <p class="feedback-note">Your feedback draft stays in this browser. It is not sent to the Ads+ team yet.</p>
+   </div>
+   <form class="feedback-form" id="feedback-form">
+    <fieldset>
+     <legend>What is this about?</legend>
+     <div class="feedback-options">
+      <label class="feedback-option"><input type="radio" name="topic" value="Idea" checked> A new idea</label>
+      <label class="feedback-option"><input type="radio" name="topic" value="Bug"> Something is broken</label>
+      <label class="feedback-option"><input type="radio" name="topic" value="Experience"> My experience</label>
+      <label class="feedback-option"><input type="radio" name="topic" value="Other"> Something else</label>
+     </div>
+    </fieldset>
+    <fieldset>
+     <legend>How was your experience?</legend>
+     <div class="feedback-stars" role="radiogroup" aria-label="Rate your experience">
+      <label title="1 out of 5"><input type="radio" name="rating" value="1">1</label>
+      <label title="2 out of 5"><input type="radio" name="rating" value="2">2</label>
+      <label title="3 out of 5"><input type="radio" name="rating" value="3">3</label>
+      <label title="4 out of 5"><input type="radio" name="rating" value="4">4</label>
+      <label title="5 out of 5"><input type="radio" name="rating" value="5" checked>5</label>
+     </div>
+    </fieldset>
+    <label class="feedback-label" for="feedback-message">Your thoughts</label>
+    <textarea class="feedback-textarea" id="feedback-message" name="message" minlength="10" maxlength="1200" required placeholder="Share an idea, a problem, or something we should improve…"></textarea>
+    <div class="feedback-submit-row">
+     <button class="btn" type="submit">Save feedback draft</button>
+     <a class="btn secondary" href="https://adsplus-user-app-staging.onrender.com">Open User App ↗</a>
+    </div>
+    <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
+    <p class="feedback-private-note">Please do not include passwords, UPI PINs, banking details or other private information.</p>
+   </form>
+  </div>
+ </section>
 </main>
 <footer>
  <div class="container foot"><div><strong>Ads+</strong><p>Explore the browser extension project.</p></div><div><a href="https://github.com/shouryepratapsing/adsplus-extension-v5">Extension GitHub</a> · <a href="https://adsplus-user-app-staging.onrender.com">User App</a> · <a href="https://adsplusprof.me/">adsplusprof.me</a></div></div>
 </footer>
+
+<script>
+(function () {
+  var form = document.getElementById('feedback-form');
+  var status = document.getElementById('feedback-status');
+  if (!form || !status) return;
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    var data = new FormData(form);
+    var entry = {
+      topic: String(data.get('topic') || 'Other'),
+      rating: Number(data.get('rating') || 5),
+      message: String(data.get('message') || '').trim(),
+      created_at: new Date().toISOString()
+    };
+
+    try {
+      var previous = JSON.parse(localStorage.getItem('adsplus.feedback.drafts.v1') || '[]');
+      if (!Array.isArray(previous)) previous = [];
+      localStorage.setItem('adsplus.feedback.drafts.v1', JSON.stringify([entry].concat(previous).slice(0, 10)));
+      form.reset();
+      status.textContent = 'Draft saved on this browser. It has not been sent to Ads+ yet.';
+    } catch (error) {
+      status.textContent = 'This browser could not save the draft. Please keep a copy of your message.';
+    }
+  });
+})();
+</script>
+
 </body>
 </html>

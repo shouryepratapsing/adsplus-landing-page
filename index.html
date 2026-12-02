@@ -221,8 +221,8 @@ footer a{font-size:13px;font-weight:750}
       message: String(data.get('message') || '').trim(),
       created_at: new Date().toISOString()
     };
-    var message = '[Website feedback]\\nTopic: ' + entry.topic +
-      '\\nRating: ' + entry.rating + '/5\\n\\n' + entry.message;
+    var message = '[Website feedback]\nTopic: ' + entry.topic +
+      '\nRating: ' + entry.rating + '/5\n\n' + entry.message;
 
     submit.disabled = true;
     status.textContent = 'Sending feedback…';

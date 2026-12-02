@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#17151b">
+  <meta name="description" content="Manage your Ads+ sponsored-link campaign requests.">
+  <title>Ads+ Advertiser Studio</title>
+</head>
+<body>
+  <div id="app"><main class="boot"><span class="brand-mark">A<span>+</span></span><p>Loading Ads+ Advertiser Studio…</p></main></div>
+  <dialog id="campaign-dialog" class="modal">
+    <form id="campaign-form" class="modal-card">
+      <div class="modal-head"><div><span class="eyebrow">CAMPAIGN REQUEST</span><h2>New campaign</h2></div><button class="close-button" type="button" data-close="campaign-dialog" aria-label="Close">×</button></div>
+      <p class="muted">Your campaign is saved as a draft. Ads+ reviews budget and campaign details before delivery begins.</p>
+      <label>Campaign name<input name="name" required maxlength="120" placeholder="Example: December product launch"></label>
+      <div class="field-grid">
+        <label>Pricing model<select name="pricing_model" required><option value="cpm">CPM · per 1,000 views</option><option value="cpc">CPC · per click</option></select></label>
+        <label>Rate (₹)<input name="rate" inputmode="decimal" value="1.00" required pattern="\d+(\.\d{1,2})?" placeholder="1.00"></label>
+      </div>
+      <div class="field-grid">
+        <label>Proposed budget (₹)<input name="budget" inputmode="decimal" value="100.00" required pattern="\d+(\.\d{1,2})?" placeholder="100.00"></label>
+        <label>Daily cap per device<input name="daily_cap_per_device" type="number" min="1" max="10000" value="10" required></label>
+      </div>
+      <div class="field-grid">
+        <label>Starts at<input name="starts_at" type="datetime-local" required></label>
+        <label>Ends at<input name="ends_at" type="datetime-local" required></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="button ghost" data-close="campaign-dialog">Cancel</button><button class="button primary" type="submit">Submit draft</button></div>
+      <p class="form-status" id="campaign-status" role="status"></p>
+    </form>
+  </dialog>
+  <dialog id="ad-dialog" class="modal">
+    <form id="ad-form" class="modal-card">
+      <div class="modal-head"><div><span class="eyebrow">SPONSORED LINK</span><h2>Add link creative</h2></div><button class="close-button" type="button" data-close="ad-dialog" aria-label="Close">×</button></div>
+      <p class="muted">Only link ads are supported. Your creative is submitted paused for admin review.</p>
+      <input type="hidden" name="campaign_id">
+      <label>Ad title<input name="title" required maxlength="80" placeholder="A short, clear headline"></label>
+      <label>Ad description<textarea name="body" required maxlength="200" rows="3" placeholder="Explain the offer in a sentence."></textarea></label>
+      <div class="field-grid">
+        <label>Link label<input name="cta_text" maxlength="24" value="Learn more" required></label>
+        <label>Destination URL<input name="target_url" type="url" required placeholder="https://example.com"></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="button ghost" data-close="ad-dialog">Cancel</button><button class="button primary" type="submit">Submit link ad</button></div>
+      <p class="form-status" id="ad-status" role="status"></p>
+    </form>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
